@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Profile {
+  id              String   @id @default("default")
+  name            String
+  monogram        String
+  role            String
+  tagline         String
+  location        String
+  phone           String
+  phoneDisplay    String
+  whatsappUrl     String
+  linkedinUrl     String
+  linkedinLabel   String
+  availability    String
+  heroLead        String
+  about           String
+  targetRoles     String[]
+  fieldOfWork     String[]
+  remoteReadiness Json
+  stats           Json
+  marqueeItems    String[]
+  updatedAt       DateTime @updatedAt
+}
+
+model Project {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  index        String
+  title        String
+  client       String
+  year         String
+  category     String
+  featured     Boolean      @default(false)
+  published    Boolean      @default(true)
+  summary      String
+  challenge    String
+  approach     String
+  outcome      String
+  platforms    String[]
+  deliverables String[]
+  tools        String[]
+  image        String
+  imageAlt     String
+  accent       String       @default("#E84D2E")
+  sortOrder    Int          @default(0)
+  media        MediaAsset[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([published, sortOrder])
+  @@index([category])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  title     String
+  caption   String   @default("")
+  fileType  String   // "IMAGE" | "VIDEO" | "DOCUMENT"
+  category  String   // "Graphics" | "Video" | "Branding" | "Print" | "Real Estate" | "Care & Comms" | "Other"
+  bucketKey String?  // Present when stored in Neon Object Storage
+  url       String
+  mimeType  String
+  sizeBytes Int      @default(0)
+  featured  Boolean  @default(false)
+  sortOrder Int      @default(0)
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([fileType, sortOrder])
+  @@index([category])
+  @@index([projectId])
+}
+
+model Experience {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  index          String
+  domain         String   // "Social & Creative" | "Real Estate & Ops" | "Healthcare"
+  role           String
+  company        String
+  employmentType String
+  mode           String
+  period         String
+  current        Boolean  @default(false)
+  summary        String
+  highlights     String[]
+  tags           String[]
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  index       String   @unique
+  title       String
+  description String
+  points      String[]
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Skill {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  category  String   // "Social & Design" | "Real Estate" | "Healthcare" | "Remote Ops"
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([category, sortOrder])
+}
+
+model Language {
+  id           String   @id @default(cuid())
+  name         String   @unique
+  proficiency  String
+  levelPercent Int
+  sortOrder    Int      @default(0)
+
+  @@index([sortOrder])
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @default("")
+  projectType String
+  message     String
+  status      String   @default("NEW") // "NEW" | "READ" | "ARCHIVED"
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status, createdAt])
+}

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fbf9f5;
+  --surface: #ffffff;
+  --surface-soft: #f4efe6;
+  --ink: #141311;
+  --ink-muted: #635e56;
+  --border: #e6dfd3;
+  --accent: #e84d2e;
+  --accent-soft: #faeae6;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(
+      rgba(20, 19, 17, 0.035) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
