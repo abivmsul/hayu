@@ -11,6 +11,7 @@ const expPatchSchema = z.object({
   mode: z.string().min(1).max(80).optional(),
   period: z.string().min(1).max(80).optional(),
   current: z.boolean().optional(),
+  keyResult: z.string().max(300).optional(),
   summary: z.string().min(4).max(800).optional(),
   highlights: z.array(z.string()).optional(),
   tags: z.array(z.string()).optional(),

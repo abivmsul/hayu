@@ -1,8 +1,16 @@
 "use client";
+import { Player } from "./Player";
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileText, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  FileText,
+  TrendingUp,
+  X,
+} from "lucide-react";
 import type { PortfolioProject } from "@/lib/portfolio-db";
 
 interface ProjectModalProps {
@@ -60,34 +68,56 @@ export function ProjectModal({
             className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[2rem] border border-[var(--border)] bg-[var(--bg)] shadow-2xl"
           >
             {/* Top visual banner */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-soft)] sm:aspect-[21/10]">
+            <div className="relative w-full bg-[var(--surface-soft)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={project.image}
                 alt={project.imageAlt}
-                className="h-full w-full object-cover"
+                className="mx-auto max-h-[58dvh] w-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141311]/80 via-[#141311]/20 to-transparent" />
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#fbf9f5]/95 text-[var(--ink)] shadow-md transition-colors hover:bg-[var(--accent)] hover:text-white"
+                className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface)]/95 text-[var(--ink)] shadow-md transition-colors hover:bg-[var(--accent)] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="absolute bottom-5 left-5 right-5 text-[#fbf9f5] sm:bottom-7 sm:left-8 sm:right-8">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
-                  Case Study {project.index} · {project.client} · {project.year}
-                </p>
-                <h3
-                  id="case-study-title"
-                  className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-4xl"
-                >
-                  {project.title}
-                </h3>
+              <div className="flex flex-col justify-between gap-4 bg-[#211f2e] p-6 text-white sm:flex-row sm:items-center">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/80">
+                    Case Study {project.index} · {project.client} · {project.year}
+                  </p>
+                  <h3
+                    id="case-study-title"
+                    className="mt-1.5 text-2xl font-semibold tracking-tight sm:text-4xl"
+                  >
+                    {project.title}
+                  </h3>
+                  {project.role && (
+                    <p className="mt-1 text-xs text-white/80 sm:text-sm">
+                      Role: <span className="font-medium text-white">{project.role}</span>
+                    </p>
+                  )}
+                </div>
+
+                {project.metric && (
+                  <div className="inline-flex w-fit items-center gap-2 rounded-2xl border border-white/20 bg-[#141311]/70 px-4 py-2.5 backdrop-blur-md">
+                    <TrendingUp className="h-4 w-4 shrink-0 text-[#ff8f78]" />
+                    <div>
+                      <div className="text-base font-semibold leading-none text-white">
+                        {project.metric}
+                      </div>
+                      {project.metricLabel && (
+                        <div className="mt-0.5 text-[10px] text-white/75">
+                          {project.metricLabel}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -97,7 +127,7 @@ export function ProjectModal({
                 <div className="space-y-6 md:col-span-7">
                   <div>
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                      The Brief
+                      The Problem
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink)] sm:text-base">
                       {project.challenge}
@@ -106,7 +136,7 @@ export function ProjectModal({
 
                   <div>
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                      Creative Approach
+                      How It Was Solved
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                       {project.approach}
@@ -115,18 +145,32 @@ export function ProjectModal({
 
                   <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink)]">
-                      Outcome
+                      Outcome &amp; Improvement
                     </h4>
                     <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                       {project.outcome}
                     </p>
+
+                    {project.impactPoints && project.impactPoints.length > 0 && (
+                      <ul className="mt-4 space-y-2 border-t border-[var(--border)] pt-3.5">
+                        {project.impactPoints.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-2.5 text-sm text-[var(--ink)]"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
 
                 <div className="space-y-6 md:col-span-5">
                   <div>
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                      Deliverables
+                      Deliverables Shipped
                     </h4>
                     <ul className="mt-3 space-y-2">
                       {project.deliverables.map((item) => (
@@ -134,7 +178,10 @@ export function ProjectModal({
                           key={item}
                           className="flex items-start gap-2.5 text-sm text-[var(--ink)]"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -143,7 +190,7 @@ export function ProjectModal({
 
                   <div>
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                      Platforms
+                      Channels / Scope
                     </h4>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {project.platforms.map((platform) => (
@@ -159,7 +206,7 @@ export function ProjectModal({
 
                   <div>
                     <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
-                      Tools Used
+                      Tools &amp; Stack
                     </h4>
                     <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {project.tools.map((tool) => (
@@ -179,7 +226,7 @@ export function ProjectModal({
               {project.media && project.media.length > 0 && (
                 <div className="mt-8 border-t border-[var(--border)] pt-6">
                   <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                    Attached Graphics, Videos &amp; Files
+                    Proof &amp; Attached Files
                   </h4>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {project.media.map((asset) => (
@@ -192,15 +239,10 @@ export function ProjectModal({
                           <img
                             src={asset.url}
                             alt={asset.title}
-                            className="aspect-[16/10] w-full object-cover"
+                            className="mx-auto max-h-[58dvh] w-auto object-contain"
                           />
                         ) : asset.fileType === "VIDEO" ? (
-                          <video
-                            src={asset.url}
-                            controls
-                            playsInline
-                            className="aspect-[16/10] w-full bg-black object-cover"
-                          />
+                          <Player key={asset.url} asset={asset}  />
                         ) : (
                           <a
                             href={asset.url}
@@ -239,7 +281,7 @@ export function ProjectModal({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2 text-sm font-medium text-[#fbf9f5] transition-colors hover:bg-[var(--accent)]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#211e2b] px-4 py-2 text-sm font-medium text-[#fbf9f5] transition-colors hover:bg-[var(--accent)]"
                 >
                   <span>Next</span>
                   <ArrowRight className="h-4 w-4" />

@@ -1,17 +1,19 @@
 "use client";
+import {Picker} from "./Picker";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+
 import {
-  ArrowUpRight,
+  MapPin, User, Mail, BriefcaseBusiness, MessageSquare,
   Check,
   Copy,
   Loader2,
-  MapPin,
+
   MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
+import {SocialLinks} from "./SocialLinks";
 import type { PortfolioProfile } from "@/lib/portfolio-db";
 
 export function ContactSection({ profile }: { profile: PortfolioProfile }) {
@@ -68,116 +70,30 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
     }
   };
 
-  const whatsappMessageUrl = `${profile.whatsappUrl}?text=${encodeURIComponent(
-    `Hi ${profile.name.split(" ")[0]}, I'm ${name || "reaching out"}${email ? ` (${email})` : ""} regarding ${projectType}.\n\n${message}`
-  )}`;
+  const whatsappMessageUrl = profile.whatsappUrl ? new URL(profile.whatsappUrl) : null;
+  whatsappMessageUrl?.searchParams.set("text",
+    `Hi ${profile.name.split(" ")[0]}, I'm ${name || "reaching out"} regarding ${projectType}.\n\n${message}`);
 
-  return (
-    <section id="contact" className="px-4 pb-16 pt-8 sm:px-6 sm:pb-24">
-      <div className="mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[2.5rem] bg-[var(--ink)] px-6 py-12 text-[#fbf9f5] shadow-[0_32px_70px_-28px_rgba(20,19,17,0.45)] sm:px-12 sm:py-16"
-        >
-          {/* Ambient warm glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--accent)]/25 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#e8c5a0]/10 blur-3xl"
-          />
-
-          <div className="relative grid gap-12 lg:grid-cols-12 lg:items-start">
-            {/* Left copy & direct links */}
-            <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ff8f78]">
-                (06) Let&apos;s Collaborate
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl">
-                Ready for your next{" "}
-                <span className="font-serif font-normal italic text-[#ff8f78]">
-                  remote
-                </span>{" "}
-                role or campaign?
-              </h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70 sm:text-base">
-                Available for full-time, part-time, or contract remote
-                opportunities in social media management, real estate content &amp;
-                operations, and telehealth / clinical coordination.
-              </p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#fbf9f5] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:bg-[#ff8f78] hover:text-[var(--ink)]"
-                >
-                  <span>Connect on LinkedIn</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-
-                <a
-                  href={profile.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-5 py-3 text-sm font-medium text-emerald-200 transition-colors hover:border-emerald-300 hover:bg-emerald-500/25"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-[#fbf9f5] transition-colors hover:border-white/50 hover:bg-white/10"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-400" />
-                      <span>Copied number!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-white/70" />
-                      <span>{profile.phoneDisplay}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs text-white/65">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#ff8f78]" />
-                  {profile.location}
-                </span>
-                <a
-                  href={`tel:${profile.phone}`}
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#ff8f78]" />
-                  {profile.phone} (Mobile)
-                </a>
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
-                >
-                  {profile.linkedinLabel}
-                </a>
-              </div>
-            </div>
-
-            {/* Right interactive inquiry card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-[1.75rem] border border-white/12 bg-white/[0.06] p-6 backdrop-blur-md sm:p-7">
-                {submitted ? (
+  return <section id="contact">
+   <div className="spread hello">
+    <div>
+     <p className="status"><i/>{profile.availability}</p>
+     <h2>Say <em>hello.</em></h2>
+     <svg aria-hidden="true" viewBox="0 0 385 104" className="paperPlane">
+      <path d="M2 50Q58 101 130 53C201 -7 89 9 143 58Q212 118 300 33" fill="none" stroke="#baa6f0" strokeWidth="2" strokeDasharray="6 6"/>
+      <g transform="rotate(8 328 40)"><path fill="#c2a7fa" d="M276 36 375 2 346 85 322 58 305 74 301 46Z"/>
+      <path fill="#8265bf" d="M301 46 375 2 316 52 305 74Z"/><path fill="#eae1ff" d="M316 52 375 2 346 85Z"/></g>
+      <path fill="#ffc2dc" d="M258 4q0 14 14 14-14 0-14 14 0-14-14-14 14 0 14-14"/>
+     </svg>
+     <SocialLinks profile={profile}/>
+     <div className="addresses">
+      <div><Phone/><a href={"tel:"+profile.phone}>{profile.phoneDisplay}</a>
+       <button aria-label={copied?"Copied":"Copy phone number"} onClick={handleCopyPhone}>{copied?<Check/>:<Copy/>}</button></div>
+      {[profile.location,profile.secondAddress].map((place,i)=>place&&<div key={i}><MapPin/>{place}</div>)}
+     </div>
+    </div>
+    <div>
+     {submitted ? (
                   <div className="space-y-4 py-8 text-center">
                     <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300">
                       <Check className="h-6 w-6" />
@@ -186,18 +102,18 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                       Inquiry received, {name.trim().split(" ")[0]}!
                     </h3>
                     <p className="mx-auto max-w-sm text-sm text-white/75">
-                      Your message has been saved directly to {profile.name.split(" ")[0]}&apos;s Studio inbox. You can also message immediately on WhatsApp or call.
+                      Your message is in {profile.name.split(" ")[0]}&apos;s inbox.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3 pt-2">
-                      <a
-                        href={whatsappMessageUrl}
+                      {whatsappMessageUrl && <a
+                        href={whatsappMessageUrl.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#ff8f78] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] transition-opacity hover:opacity-90"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#d0f777] px-5 py-2.5 text-sm font-semibold text-[#211e2b] transition-opacity hover:opacity-90"
                       >
                         <MessageCircle className="h-4 w-4" />
                         <span>Also send on WhatsApp</span>
-                      </a>
+                      </a>}
                       <a
                         href={`tel:${profile.phone}`}
                         className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10"
@@ -223,7 +139,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                   <form
                     onSubmit={handleSubmit}
                     className="space-y-4"
-                    noValidate
+                    
                   >
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
@@ -231,7 +147,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                           htmlFor="contact-name"
                           className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/70"
                         >
-                          Your Name
+                          <User/> Your name
                         </label>
                         <input
                           id="contact-name"
@@ -239,7 +155,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Sara Tadesse"
-                          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#ff8f78] focus:outline-none"
+                          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#d0f777] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -247,7 +163,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                           htmlFor="contact-email"
                           className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/70"
                         >
-                          Email (Optional)
+                          <Mail/> Email (optional)
                         </label>
                         <input
                           id="contact-email"
@@ -255,7 +171,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@company.com"
-                          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#ff8f78] focus:outline-none"
+                          className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#d0f777] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -265,20 +181,20 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                         htmlFor="contact-type"
                         className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/70"
                       >
-                        Inquiry Focus
+                        <BriefcaseBusiness/> I’m interested in
                       </label>
-                      <select
+                      <Picker
                         id="contact-type"
                         value={projectType}
                         onChange={(e) => setProjectType(e.target.value)}
-                        className="w-full rounded-xl border border-white/15 bg-[#1e1d1a] px-4 py-3 text-sm text-white focus:border-[#ff8f78] focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#1e1d1a] px-4 py-3 text-sm text-white focus:border-[#d0f777] focus:outline-none"
                       >
                         <option>Social Media Management</option>
                         <option>Real Estate Content &amp; Writing</option>
                         <option>Virtual Property &amp; Operations</option>
                         <option>Telehealth / Remote Clinical Coordination</option>
                         <option>Brand, Print &amp; Video Campaign</option>
-                      </select>
+                      </Picker>
                     </div>
 
                     <div>
@@ -286,7 +202,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                         htmlFor="contact-message"
                         className="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/70"
                       >
-                        Project or Role Note
+                        <MessageSquare/> Your message
                       </label>
                       <textarea
                         id="contact-message"
@@ -294,13 +210,13 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Share a quick overview of your team, role, timeline, or campaign..."
-                        className="w-full resize-none rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#ff8f78] focus:outline-none"
+                        className="w-full resize-none rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-[#d0f777] focus:outline-none"
                       />
                     </div>
 
                     {error && (
                       <p
-                        className="text-xs font-medium text-[#ff9f8c]"
+                        className="text-xs font-medium text-white"
                         role="alert"
                       >
                         {error}
@@ -310,7 +226,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#f25f41] disabled:opacity-60"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#693bf6] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#5929d4] disabled:opacity-60"
                     >
                       {submitting ? (
                         <>
@@ -326,11 +242,7 @@ export function ContactSection({ profile }: { profile: PortfolioProfile }) {
                     </button>
                   </form>
                 )}
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
+    </div>
+   </div>
+  </section>;
 }

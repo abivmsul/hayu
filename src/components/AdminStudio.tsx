@@ -1,4 +1,8 @@
 "use client";
+import {LanguageEditor} from "./LanguageEditor";
+import {Picker} from "./Picker";
+import {channels} from "./SocialLinks";
+import { Player } from "./Player";
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 import Link from "next/link";
@@ -98,6 +102,22 @@ export function AdminStudio({
   const [editingExperience, setEditingExperience] =
     useState<PortfolioExperience | null>(null);
 
+  const [link,setLink]=useState("");
+  const [savingLink,setSavingLink]=useState(false);
+  async function saveLink(){
+    setSavingLink(true);
+    try{
+      const res=await fetch("/api/media",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({title:uploadTitle.trim()||"Video",caption:uploadCaption.trim(),url:link.trim(),
+          fileType:"VIDEO",category:"Video",featured:uploadFeatured,projectId:uploadProjectId||null,mimeType:"text/uri-list"})});
+      if(!res.ok)throw new Error();
+      const asset=await res.json();
+      setData(prev=>prev && ({...prev,media:[asset,...prev.media],projects:prev.projects.map(p=>p.id===asset.projectId?{...p,media:[...p.media,asset]}:p)}));
+      setLink("");
+      setToast("Video added");
+    }catch{setToast("Could not save video. Check the HTTPS link and try again.")}
+    finally{setSavingLink(false)}
+  }
   // Upload state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -116,6 +136,9 @@ export function AdminStudio({
   const [projYear, setProjYear] = useState("2026");
   const [projCategory, setProjCategory] = useState("Social Media");
   const [projSummary, setProjSummary] = useState("");
+  const [projMetric, setProjMetric] = useState("");
+  const [projMetricLabel, setProjMetricLabel] = useState("");
+  const [projRole, setProjRole] = useState("");
   const [projImage, setProjImage] = useState("");
   const [projCoverAssetId, setProjCoverAssetId] = useState<string | null>(null);
   const [projCoverUploading, setProjCoverUploading] = useState(false);
@@ -136,6 +159,7 @@ export function AdminStudio({
   const [expMode, setExpMode] = useState("Remote");
   const [expPeriod, setExpPeriod] = useState("2026 — Present");
   const [expCurrent, setExpCurrent] = useState(false);
+  const [expKeyResult, setExpKeyResult] = useState("");
   const [expSummary, setExpSummary] = useState("");
   const [expHighlights, setExpHighlights] = useState("");
   const [expTags, setExpTags] = useState("");
@@ -419,6 +443,9 @@ export function AdminStudio({
           year: projYear.trim() || "2026",
           category: projCategory,
           summary: projSummary.trim(),
+          metric: projMetric.trim(),
+          metricLabel: projMetricLabel.trim(),
+          role: projRole.trim(),
           image: imageChoice,
           featured: projFeatured,
           platforms: projPlatforms
@@ -484,6 +511,9 @@ export function AdminStudio({
       setProjTitle("");
       setProjClient("");
       setProjSummary("");
+      setProjMetric("");
+      setProjMetricLabel("");
+      setProjRole("");
       setProjImage("");
       setProjCoverAssetId(null);
       setProjFeatured(false);
@@ -521,6 +551,7 @@ export function AdminStudio({
           mode: expMode.trim() || "Remote",
           period: expPeriod.trim() || "2026",
           current: expCurrent,
+          keyResult: expKeyResult.trim(),
           summary: expSummary.trim(),
           highlights: expHighlights
             .split("\n")
@@ -539,6 +570,7 @@ export function AdminStudio({
         );
         setExpRole("");
         setExpCompany("");
+        setExpKeyResult("");
         setExpSummary("");
         setExpHighlights("");
         setExpTags("");
@@ -605,7 +637,8 @@ export function AdminStudio({
           location: String(fd.get("location") || "").trim(),
           phone: String(fd.get("phone") || "").trim(),
           phoneDisplay: String(fd.get("phoneDisplay") || "").trim(),
-          linkedinUrl: String(fd.get("linkedinUrl") || "").trim(),
+          secondAddress: String(fd.get("secondAddress") || "").trim(),
+          ...Object.fromEntries(channels.map(([key])=>[key,String(fd.get(key)||"").trim()])),
           availability: String(fd.get("availability") || "").trim(),
           heroLead: String(fd.get("heroLead") || "").trim(),
           about: String(fd.get("about") || "").trim(),
@@ -615,7 +648,7 @@ export function AdminStudio({
         await refreshAll();
         showToast("Profile updated live!");
       } else {
-        showToast("Could not update profile.");
+        showToast("Check your profile details and HTTPS links, then try again.");
       }
     } finally {
       setProfileSaving(false);
@@ -781,7 +814,7 @@ export function AdminStudio({
               { key: "media", label: `Media Library (${data?.media.length ?? 0})`, icon: UploadCloud },
               { key: "projects", label: `Projects (${data?.projects.length ?? 0})`, icon: FolderKanban },
               { key: "experience", label: `Experience (${data?.experience.length ?? 0})`, icon: Briefcase },
-              { key: "profile", label: "Profile & Skills", icon: User },
+              { key: "profile", label: "Profile, Skills & Languages", icon: User },
               {
                 key: "inquiries",
                 label: `Inquiries${newInquiryCount > 0 ? ` (${newInquiryCount} new)` : ` (${inquiries.length})`}`,
@@ -836,7 +869,7 @@ export function AdminStudio({
                   placeholder="Optional caption or description"
                   className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                 />
-                <select
+                <Picker aria-label="Media category"
                   value={uploadCategory}
                   onChange={(e) => setUploadCategory(e.target.value)}
                   className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
@@ -844,8 +877,8 @@ export function AdminStudio({
                   {MEDIA_CATEGORIES.map((c) => (
                     <option key={c}>{c}</option>
                   ))}
-                </select>
-                <select
+                </Picker>
+                <Picker aria-label="Attach to project"
                   value={uploadProjectId}
                   onChange={(e) => setUploadProjectId(e.target.value)}
                   className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
@@ -856,7 +889,7 @@ export function AdminStudio({
                       Attach to: {p.title}
                     </option>
                   ))}
-                </select>
+                </Picker>
               </div>
 
               <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--ink-muted)]">
@@ -869,6 +902,11 @@ export function AdminStudio({
                 Feature at top of Visual Archive gallery
               </label>
 
+              <form className="mt-5 flex flex-wrap gap-3" onSubmit={e=>{e.preventDefault();void saveLink()}}>
+                <input className="min-w-0 grow rounded-xl border border-[var(--border)] p-3 text-sm" aria-label="Video URL" type="url" pattern="https://.+" required placeholder="https://… YouTube, Shorts, Vimeo, Instagram, TikTok or MP4" value={link} onChange={e=>setLink(e.target.value)}/>
+                <button className="pill" disabled={savingLink}>{savingLink?"Saving…":"Add video link"}</button>
+                <small className="w-full">Uses the title, caption, project and featured setting above. Links appear under Video.</small>
+              </form>
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -928,15 +966,10 @@ export function AdminStudio({
                       <img
                         src={asset.url}
                         alt={asset.title}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-contain"
                       />
                     ) : asset.fileType === "VIDEO" ? (
-                      <video
-                        src={asset.url}
-                        controls
-                        playsInline
-                        className="h-full w-full bg-black object-cover"
-                      />
+                      <Player key={asset.url} asset={asset} preview />
                     ) : (
                       <div className="flex h-full flex-col items-center justify-center gap-2">
                         <FileText className="h-8 w-8 text-[var(--accent)]" />
@@ -1057,7 +1090,7 @@ export function AdminStudio({
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
                 />
               </div>
-              <select
+              <Picker aria-label="Project category"
                 value={projCategory}
                 onChange={(e) => setProjCategory(e.target.value)}
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
@@ -1065,14 +1098,34 @@ export function AdminStudio({
                 {PROJECT_CATEGORIES.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
-              </select>
+              </Picker>
               <textarea
                 required
                 rows={3}
                 value={projSummary}
                 onChange={(e) => setProjSummary(e.target.value)}
-                placeholder="Short summary *"
+                placeholder="Problem solved / result summary *"
                 className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
+              />
+              <div className="grid grid-cols-2 gap-2.5">
+                <input
+                  value={projMetric}
+                  onChange={(e) => setProjMetric(e.target.value)}
+                  placeholder="Headline metric (e.g. 6 Channels)"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
+                />
+                <input
+                  value={projMetricLabel}
+                  onChange={(e) => setProjMetricLabel(e.target.value)}
+                  placeholder="Outcome label"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
+                />
+              </div>
+              <input
+                value={projRole}
+                onChange={(e) => setProjRole(e.target.value)}
+                placeholder="Your role on this case"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs"
               />
               <div className="space-y-2.5 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3">
                 <div className="flex items-center justify-between gap-2">
@@ -1109,11 +1162,11 @@ export function AdminStudio({
                   <img
                     src={projImage}
                     alt="Selected cover preview"
-                    className="aspect-[16/9] w-full rounded-xl object-cover"
+                    className="aspect-[16/9] w-full rounded-xl object-contain"
                   />
                 )}
 
-                <select
+                <Picker aria-label="Cover image"
                   value={
                     data.media.some(
                       (m) => m.fileType === "IMAGE" && m.url === projImage
@@ -1136,7 +1189,7 @@ export function AdminStudio({
                         {m.title}
                       </option>
                     ))}
-                </select>
+                </Picker>
 
                 <input
                   value={projImage}
@@ -1195,7 +1248,7 @@ export function AdminStudio({
                   <img
                     src={p.image}
                     alt={p.title}
-                    className="h-16 w-24 shrink-0 rounded-xl object-cover"
+                    className="h-16 w-24 shrink-0 rounded-xl object-contain"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -1252,7 +1305,7 @@ export function AdminStudio({
               className="space-y-3 rounded-[2rem] border border-[var(--border)] bg-[var(--surface)] p-6 lg:col-span-5"
             >
               <h2 className="text-lg font-semibold">Add Experience Role</h2>
-              <select
+              <Picker aria-label="Experience domain"
                 value={expDomain}
                 onChange={(e) => setExpDomain(e.target.value)}
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
@@ -1260,7 +1313,7 @@ export function AdminStudio({
                 {EXPERIENCE_DOMAINS.map((d) => (
                   <option key={d}>{d}</option>
                 ))}
-              </select>
+              </Picker>
               <input
                 required
                 value={expRole}
@@ -1295,12 +1348,18 @@ export function AdminStudio({
                   className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs"
                 />
               </div>
+              <input
+                value={expKeyResult}
+                onChange={(e) => setExpKeyResult(e.target.value)}
+                placeholder="Key result (shown first to managers)"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
+              />
               <textarea
                 required
                 rows={2}
                 value={expSummary}
                 onChange={(e) => setExpSummary(e.target.value)}
-                placeholder="Summary *"
+                placeholder="Problem solved / scope *"
                 className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
               />
               <textarea
@@ -1429,12 +1488,22 @@ export function AdminStudio({
                 placeholder="Availability badge text"
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
               />
-              <input
-                name="linkedinUrl"
-                defaultValue={data.profile.linkedinUrl}
-                placeholder="LinkedIn URL"
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
-              />
+              <label className="block text-sm font-semibold">Second public address
+                <input name="secondAddress" maxLength={160} defaultValue={data.profile.secondAddress}
+                  placeholder="City, region or country (optional)" className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 font-normal"/>
+              </label>
+              <fieldset>
+                <legend className="font-semibold">Public social links &amp; email</legend>
+                <p className="my-2 text-xs text-[var(--ink-muted)]">Use a full HTTPS link. Clear a field to hide its icon.</p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                 {channels.map(([key,label,Icon])=><label key={key} className="min-w-0 text-sm">
+                  <span className="flex items-center gap-2 [&_svg]:size-4"><Icon/>{label}</span>
+                  <input type={key==="contactEmail"?"email":"url"} pattern={key==="contactEmail"?undefined:"https://.+"}
+                   name={key} defaultValue={data.profile[key]||""} placeholder={key==="contactEmail"?"hello@example.com":"https://"}
+                   className="mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3"/>
+                 </label>)}
+                </div>
+              </fieldset>
               <textarea
                 name="heroLead"
                 rows={2}
@@ -1468,7 +1537,7 @@ export function AdminStudio({
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm"
                 />
                 <div className="flex gap-2">
-                  <select
+                  <Picker aria-label="Skill category"
                     value={skillCategory}
                     onChange={(e) => setSkillCategory(e.target.value)}
                     className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
@@ -1476,7 +1545,7 @@ export function AdminStudio({
                     {SKILL_CATEGORIES.map((c) => (
                       <option key={c}>{c}</option>
                     ))}
-                  </select>
+                  </Picker>
                   <button
                     type="submit"
                     className="rounded-xl bg-[var(--ink)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent)]"
@@ -1505,6 +1574,7 @@ export function AdminStudio({
                 ))}
               </div>
             </div>
+            <LanguageEditor items={data.languages} onUpdate={languages=>setData(prev=>prev&&({...prev,languages}))}/>
           </div>
         )}
 
@@ -1557,7 +1627,7 @@ export function AdminStudio({
                           Mark read
                         </button>
                       )}
-                      {data && (
+                      {data?.profile.whatsappUrl && (
                         <a
                           href={`${data.profile.whatsappUrl}?text=${encodeURIComponent(
                             `Hi ${inq.name}, thanks for reaching out about ${inq.projectType}!`

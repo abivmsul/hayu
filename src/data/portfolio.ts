@@ -15,6 +15,10 @@ export interface Project {
   challenge: string;
   approach: string;
   outcome: string;
+  metric: string;
+  metricLabel: string;
+  role: string;
+  impactPoints: string[];
   platforms: string[];
   deliverables: string[];
   tools: string[];
@@ -33,6 +37,7 @@ export interface ExperienceItem {
   mode: string;
   period: string;
   current?: boolean;
+  keyResult: string;
   summary: string;
   highlights: string[];
   tags: string[];
@@ -63,114 +68,114 @@ export interface LanguageItem {
 export const PROFILE = {
   name: "Hayat Mossa",
   monogram: "HM.",
-  role: "Social Media Manager & Remote Operations Specialist",
+  role: "Social Media, Real Estate Content & Remote Operations",
   tagline:
-    "Social Media · Real Estate Content & Operations · Clinical Care Coordination",
+    "Problem-Solving Campaigns · Property Systems · Clinical-Grade Precision",
   location: "Saudi Arabia",
   phone: "+966545398452",
   phoneDisplay: "+966 54 539 8452",
   whatsappUrl: "https://wa.me/966545398452",
   linkedinUrl: "https://www.linkedin.com/in/hayat-mossa-765120424/",
   linkedinLabel: "linkedin.com/in/hayat-mossa-765120424",
-  availability: "Open for 100% Remote Roles",
+  availability: "Available for Remote Teams",
   heroLead:
-    "I unite social media storytelling, real estate content & property operations, and clinical nursing precision to run high-trust workflows and grow modern brands remotely.",
+    "Built for hiring managers who want results, not resumes. Explore real campaigns, workflow fixes, visual deliverables, and measurable improvements across social media, real estate operations, and healthcare communication.",
   about:
-    "Versatile, detail-oriented professional bringing a rare blend of social media management, visual content creation, real estate writing & property operations, and clinical nursing care. Proven at managing high-responsibility workflows independently, translating complex details into clear and empathetic communication, and coordinating diverse stakeholders across fast-paced environments—ready to deliver measurable results in fully remote roles.",
+    "Teams bring Hayat in to replace scattered posting, slow handoffs, and inconsistent messaging with reliable systems, crisp design, and calm execution.",
   targetRoles: [
     "Social Media Manager",
-    "Remote Real Estate Content Writer",
-    "Virtual Property & Operations Manager",
-    "Telehealth / Remote Clinical Coordinator",
+    "Real Estate Content Writer",
+    "Virtual Property & Ops Manager",
+    "Remote Clinical Coordinator",
   ],
   fieldOfWork: [
-    "Social Media Marketing & Community Management",
-    "Real Estate Content & Property Operations",
-    "Brand Strategy & Creative Production",
-    "Clinical Care & Telehealth Coordination",
+    "Social Growth & Brand Consistency",
+    "Real Estate Content & Property Workflows",
+    "Short-Form Video & Print Production",
+    "Telehealth & Stakeholder Coordination",
   ],
   remoteReadiness: [
     {
       label: "Availability",
-      value: "Full-time, part-time, or contract remote opportunities",
+      value: "Full-time, part-time, or contract remote roles",
     },
     {
-      label: "Work Setup",
-      value: "Dedicated quiet workspace & reliable high-speed internet",
+      label: "Execution",
+      value: "Independent async delivery across global time zones",
     },
     {
-      label: "Collaboration",
-      value: "Independent async execution across global time zones",
+      label: "Setup",
+      value: "Dedicated workspace & reliable high-speed internet",
     },
     {
       label: "References",
-      value: "Professional references available upon request",
+      value: "Available immediately upon request",
     },
   ],
   stats: [
-    { value: "4", label: "Core Disciplines United" },
-    { value: "6", label: "Social Platforms Managed" },
-    { value: "100%", label: "Remote-Ready Workflows" },
+    { value: "6", label: "Active Channels Unified" },
+    { value: "4", label: "Problem Areas Solved" },
+    { value: "4+ yrs", label: "Deadline-Driven Delivery" },
   ],
   marqueeItems: [
-    "Social Media Management",
-    "Real Estate Writing",
-    "Property Operations",
-    "Instagram & TikTok",
-    "Clinical Coordination",
-    "SEO Content",
+    "Problems Solved",
+    "6 Platforms Unified",
     "Brand Campaigns",
-    "Tenant Relations",
+    "Real Estate SEO",
+    "Lease & Vendor Ops",
     "Short-Form Reels",
-    "Health Education",
-    "LinkedIn & Telegram",
-    "Print & Visual Design",
+    "Press-Ready Print",
+    "Async Workflows",
+    "Clinical Documentation",
+    "Audience Growth",
+    "Editorial Calendars",
+    "Visual Systems",
   ],
 };
 
 export const SERVICES: ServiceItem[] = [
   {
     index: "01",
-    title: "Social Media Strategy & Management",
+    title: "Scattered Channels → One Cohesive Engine",
     description:
-      "End-to-end channel stewardship built around clear positioning, consistent publishing, visual polish, and genuine audience connection.",
+      "Fixes inconsistent posting and fragmented visuals by unifying strategy, design, captions, and publishing under a single monthly calendar.",
     points: [
-      "Monthly editorial calendars & captions",
-      "Cross-platform publishing (6 channels)",
-      "Trend awareness & engagement optimization",
+      "6-platform publishing cadence (IG, TikTok, LinkedIn, FB, YT, Telegram)",
+      "Scroll-stopping reels, carousels & campaign visuals",
+      "Engagement tracking & format iteration",
     ],
   },
   {
     index: "02",
-    title: "Real Estate Writing & Content",
+    title: "Unconverted Traffic → Clear Buyer Copy",
     description:
-      "Reader-friendly, persuasive copy that translates housing market trends and property features into clear decisions for buyers, renters, and investors.",
+      "Replaces vague property descriptions with structured listings, SEO articles, and neighborhood guides that answer buyer questions upfront.",
     points: [
-      "Property listings, brochures & descriptions",
-      "Market updates & neighborhood guides",
-      "SEO blog articles & copyediting",
+      "Persuasive listings, brochures & launch copy",
+      "Search-friendly real estate guides & market updates",
+      "Tight copyediting aligned to brand voice",
     ],
   },
   {
     index: "03",
-    title: "Virtual Property & Operations Management",
+    title: "Manual Handoffs → Calm Property Ops",
     description:
-      "Structured day-to-day operational coordination keeping owners, tenants, documentation, and service vendors aligned without friction.",
+      "Eliminates missed renewals, stalled vendor tickets, and buried files with clean tracking, proactive updates, and confidential record-keeping.",
     points: [
-      "Tenant inquiries & stakeholder relations",
-      "Lease, renewal & compliance documentation",
-      "Vendor scheduling & operational reporting",
+      "Owner, tenant & vendor coordination workflows",
+      "Lease, inspection & compliance file accuracy",
+      "Clear weekly status reporting for leadership",
     ],
   },
   {
     index: "04",
-    title: "Clinical Care & Remote Coordination",
+    title: "High-Stakes Inquiries → Trusted Care Comms",
     description:
-      "Evidence-based nursing discipline paired with warm, empathetic communication suited for telehealth support, remote coordination, and health content.",
+      "Brings clinical nursing rigor and calm, empathetic explanations to remote patient support, telehealth scheduling, and health content.",
     points: [
-      "Patient assessment & care coordination",
-      "Precise, confidential clinical documentation",
-      "Health education & calm crisis management",
+      "Accurate, confidential clinical documentation",
+      "Plain-language patient & family education",
+      "Calm triage and multidisciplinary coordination",
     ],
   },
 ];
@@ -184,20 +189,28 @@ export const PROJECTS: Project[] = [
     year: "2025—2026",
     category: "Brand & Print",
     featured: true,
+    role: "Lead Designer, Video Editor & Social Media Manager",
+    metric: "6 Channels",
+    metricLabel: "Unified under one milestone identity",
     summary:
-      "Company-wide milestone branding and multi-channel storytelling celebrating a decade of engineering and real-estate delivery.",
+      "Turned a decade-long engineering milestone into a cohesive multi-channel rollout spanning graphics, promotional reels, and executive-ready print collateral.",
     challenge:
-      "Translate a 10-year corporate milestone into a warm, cohesive visual narrative that felt proud on LinkedIn, vibrant on Instagram and TikTok, and polished in physical campaign collateral.",
+      "Corporate milestones often fragment across teams—looking formal on LinkedIn, outdated on Instagram, and mismatched in event print materials.",
     approach:
-      "Built a unified milestone campaign kit spanning commemorative social graphics, teaser captions, promotional reels, and branded print/digital assets—rolling them out sequentially across six platforms.",
+      "Built a single modular visual system and sequenced release calendar covering teaser reels, commemorative carousels, corporate captions, and physical branding assets.",
     outcome:
-      "Delivered a consistent, high-visibility anniversary presence aligning executive messaging, visual identity, and audience engagement across every company touchpoint.",
+      "Aligned executive messaging and audience-facing visuals across all six platforms and offline touchpoints without extra agency overhead.",
+    impactPoints: [
+      "Unified visual language across Instagram, LinkedIn, Facebook, TikTok, YouTube & Telegram",
+      "Shipped both digital campaign assets and print/event materials from one design kit",
+      "Replaced ad-hoc anniversary posts with a scheduled, progressive rollout",
+    ],
     platforms: ["Instagram", "LinkedIn", "Facebook", "TikTok", "YouTube", "Telegram"],
     deliverables: [
-      "Campaign Visual Direction",
-      "Milestone Social Series",
+      "Milestone Visual System",
+      "Commemorative Social Series",
       "Promotional Reels",
-      "Branded Print & Event Materials",
+      "Print & Event Materials",
     ],
     tools: ["Adobe Photoshop", "Adobe Illustrator", "ScreenFlow", "Canva"],
     image: "/images/campaign-anniversary.jpg",
@@ -213,14 +226,22 @@ export const PROJECTS: Project[] = [
     year: "2024—Present",
     category: "Real Estate & Ops",
     featured: true,
+    role: "Real Estate Writer & Social Campaign Designer",
+    metric: "Web → Social",
+    metricLabel: "End-to-end property content funnel",
     summary:
-      "Combined real-estate content writing and multi-platform launch visuals—spanning property listings, SEO articles, buyer guides, and social campaigns.",
+      "Eliminated disconnected property marketing by pairing clear SEO listings and buyer guides directly with architectural launch graphics and social calendars.",
     challenge:
-      "Bridge accurate property information with engaging storytelling so prospective buyers, renters, and investors immediately grasp value across both web search and fast-moving social feeds.",
+      "Prospective buyers and investors were dropping off when listings lacked clarity or social posts failed to match web property details.",
     approach:
-      "Authored clear, persuasive property descriptions, market updates, and neighborhood guides while pairing them with architectural social graphics, editorial calendars, and platform-native captions.",
+      "Authored accurate, scannable property descriptions, market updates, and neighborhood guides—then repackaged each insight into platform-native carousels and promo captions.",
     outcome:
-      "Created a cohesive acquisition funnel—from discoverable written guides to high-visibility social campaigns—that strengthens trust and brand clarity.",
+      "Gave sales and marketing teams a consistent, trustworthy message from first social impression straight through to detailed buyer education.",
+    impactPoints: [
+      "Converted complex housing trends into scannable guides for buyers, renters & investors",
+      "Synced written property briefs directly with visual launch calendars",
+      "Delivered editorial copy independently on deadline with brokers & editors",
+    ],
     platforms: [
       "Property Portals",
       "SEO Blog",
@@ -232,7 +253,7 @@ export const PROJECTS: Project[] = [
     deliverables: [
       "Property Listings & Brochures",
       "Market & Neighborhood Guides",
-      "SEO Blog & Buyer Education",
+      "SEO Blog Articles",
       "Launch Graphics & Calendars",
     ],
     tools: ["Google Workspace", "Microsoft Office", "Canva", "Adobe Photoshop"],
@@ -248,22 +269,30 @@ export const PROJECTS: Project[] = [
     client: "Remote Operations Practice",
     year: "Ongoing",
     category: "Real Estate & Ops",
+    role: "Virtual Property & Workflow Coordinator",
+    metric: "Zero Drift",
+    metricLabel: "Owners, tenants & deadlines aligned",
     summary:
-      "Structured remote tracking systems for tenant relations, lease & compliance records, vendor scheduling, and synchronized content calendars.",
+      "Replaced reactive follow-ups and scattered spreadsheets with repeatable tracking for leases, vendor scheduling, compliance files, and editorial sprints.",
     challenge:
-      "Keep multi-stakeholder timelines—owners, tenants, service vendors, brokers, and editorial reviewers—moving cleanly without missed renewals, late maintenance, or reactive posting.",
+      "Multi-stakeholder operations break down quickly when renewals, maintenance requests, and content approvals live in disconnected email threads.",
     approach:
-      "Designed organized documentation workflows, proactive follow-up checklists, transparent status reporting, and weekly planning sprints built for asynchronous remote teams.",
+      "Introduced structured documentation folders, renewal & inspection checklists, vendor scheduling logs, and weekly async planning sprints with clear status ownership.",
     outcome:
-      "Improved response speed, confidentiality, and operational consistency across both property portfolios and digital publishing pipelines.",
-    platforms: ["CRM & Property Software", "Google Workspace", "Slack / Zoom"],
-    deliverables: [
-      "Lease & Renewal Tracking",
-      "Vendor & Maintenance Scheduling",
-      "Compliance Documentation",
-      "Editorial Calendar Systems",
+      "Improved response speed, audit-ready confidentiality, and predictable execution across both property portfolios and digital publishing queues.",
+    impactPoints: [
+      "Centralized leases, renewals, inspections & compliance docs with strict confidentiality",
+      "Streamlined vendor & maintenance handoffs between owners and tenants",
+      "Eliminated last-minute content scrambles via weekly editorial sprint templates",
     ],
-    tools: ["Google Workspace", "Microsoft Office", "Video Conferencing", "CRM"],
+    platforms: ["CRM & Property Software", "Google Workspace", "Video Conferencing"],
+    deliverables: [
+      "Lease & Renewal Tracker",
+      "Vendor Scheduling System",
+      "Compliance Documentation",
+      "Editorial Sprint Calendar",
+    ],
+    tools: ["Google Workspace", "Microsoft Office", "CRM", "Video Conferencing"],
     image: "/images/campaign-editorial.jpg",
     imageAlt:
       "Overhead flatlay of strategist desk with blank ivory layout cards and coral tabs",
@@ -273,23 +302,31 @@ export const PROJECTS: Project[] = [
     id: "telehealth-clinical-coordination",
     index: "04",
     title: "Clinical Care & Empathetic Communication",
-    client: "Healthcare & Telehealth Readiness",
-    year: "Core Practice",
+    client: "Healthcare & Telehealth Ops",
+    year: "Clinical Practice",
     category: "Care & Comms",
+    role: "Nursing Professional & Care Coordinator",
+    metric: "High-Trust",
+    metricLabel: "Precision under urgent conditions",
     summary:
-      "Evidence-based patient care, precise confidential documentation, and calm family education—directly transferable to telehealth and health content roles.",
+      "Delivered accurate clinical documentation, multidisciplinary prioritization, and plain-language patient education built for telehealth and remote care teams.",
     challenge:
-      "Support patients and families navigating stressful health decisions while keeping clinical records accurate and coordinating urgent priorities across multidisciplinary teams.",
+      "Patients and families often feel overwhelmed by medical plans, while high-pressure environments leave zero room for documentation errors or missed escalations.",
     approach:
-      "Applied structured patient assessment, clear non-jargon health education, strict privacy standards, and disciplined time management under high-pressure conditions.",
+      "Combined structured patient assessments with calm, empathetic communication, strict privacy compliance, and synchronized team handoffs across shifting priorities.",
     outcome:
-      "Built the empathetic communication, documentation rigor, and calm prioritization required to excel in remote clinical coordination and patient support.",
+      "Reduced confusion around care plans and strengthened safety standards—bringing reliable triage and clear written communication straight into remote clinical roles.",
+    impactPoints: [
+      "Maintained precise, confidential clinical records during high-pressure shifts",
+      "Translated complex health topics into calm, actionable family education",
+      "Coordinated urgent priorities across multidisciplinary healthcare teams",
+    ],
     platforms: ["Telehealth", "Patient Education", "Health Content"],
     deliverables: [
-      "Patient Assessment & Care Notes",
-      "Family Care-Plan Education",
+      "Clinical Documentation",
+      "Care-Plan Patient Guides",
       "Multidisciplinary Scheduling",
-      "Confidential Documentation",
+      "Calm Triage Support",
     ],
     tools: ["Clinical Documentation", "Google Workspace", "Video Conferencing"],
     image: "/images/campaign-care.jpg",
@@ -304,20 +341,28 @@ export const PROJECTS: Project[] = [
     client: "Ifada Islamic Organization",
     year: "2024—Present",
     category: "Social Media",
+    role: "Remote Communication & Visual Designer",
+    metric: "Remote Sync",
+    metricLabel: "Consistent branding across events",
     summary:
-      "Purpose-driven visual storytelling, event posters, and remote communication workflows that keep communities informed and connected.",
+      "Upgraded event promotion and community outreach with unified campaign visuals, short videos, and engagement-led iteration—100% remotely.",
     challenge:
-      "Communicate timely community initiatives and events with warmth, clarity, and dignified visual consistency while collaborating remotely with the communication team.",
+      "Remote volunteer and communication teams frequently ship mismatched event graphics and miss peak audience windows.",
     approach:
-      "Created cohesive campaign visuals—including images, videos, and event posters—paired with ongoing engagement monitoring to refine reach and message resonance.",
+      "Standardized repeatable templates for posters, social posts, and short videos, while actively tracking post engagement to refine timing and visual hooks.",
     outcome:
-      "Maintained unified brand presentation across community channels and continually optimized posts for stronger audience reach and participation.",
+      "Delivered dignified, cohesive branding across every community announcement and continuously sharpened content for stronger audience reach.",
+    impactPoints: [
+      "Standardized visual identity across event posters, images & short videos",
+      "Collaborated seamlessly with a distributed communication team",
+      "Monitored engagement trends and iteratively improved post performance",
+    ],
     platforms: ["Instagram", "Facebook", "Telegram"],
     deliverables: [
       "Event Posters & Flyers",
       "Social Campaign Visuals",
       "Short Event Videos",
-      "Engagement Monitoring",
+      "Engagement Optimization",
     ],
     tools: ["Adobe Photoshop", "Adobe Illustrator", "Canva"],
     image: "/images/campaign-community.jpg",
@@ -332,20 +377,28 @@ export const PROJECTS: Project[] = [
     client: "Amin Printing & Advertisement",
     year: "2021—2025",
     category: "Brand & Print",
+    role: "Full-Time Graphic Designer",
+    metric: "4 Years",
+    metricLabel: "Press-ready delivery on deadline",
     summary:
-      "Four years of client-ready banners, posters, flyers, brochures, and campaign artwork delivered on tight production schedules.",
+      "Turned tight-turnaround client briefs into press-ready banners, posters, flyers, and brochures—balancing speed with consistent production quality.",
     challenge:
-      "Translate diverse client briefs and publisher requirements into print-sharp, persuasive visual pieces—often under fast-moving agency deadlines.",
+      "Printing agencies juggle competing client deadlines where a single layout, bleed, or brand-color mistake causes costly reprints.",
     approach:
-      "Collaborated directly with publishers and clients from concept to press-ready artwork, balancing typographic hierarchy, color fidelity, and clear promotional messaging.",
+      "Worked directly with publishers and clients to lock requirements early, apply clean typographic hierarchy, and deliver verified print- and web-ready files.",
     outcome:
-      "Shipped a broad portfolio of consistent, high-standard marketing materials across print and web formats over four consecutive years.",
+      "Four consecutive years of dependable, quality-checked marketing deliverables shipped under fast-moving agency timelines.",
+    impactPoints: [
+      "Delivered banners, posters, flyers, brochures & web graphics on tight turnarounds",
+      "Translated raw client briefs directly into polished campaign visuals",
+      "Reduced revision cycles through clear publisher & client alignment",
+    ],
     platforms: ["Print", "Outdoor Banners", "Web Graphics"],
     deliverables: [
       "Banners & Posters",
       "Flyers & Brochures",
       "Client Branding Assets",
-      "Press-Ready Production Files",
+      "Press-Ready Files",
     ],
     tools: ["Adobe Photoshop", "Adobe Illustrator"],
     image: "/images/campaign-print.jpg",
@@ -360,20 +413,28 @@ export const PROJECTS: Project[] = [
     client: "Multi-Brand Production",
     year: "2024—Present",
     category: "Short-Form Video",
+    role: "Short-Form Video Editor",
+    metric: "Mobile-First",
+    metricLabel: "3-second hook pacing for retention",
     summary:
-      "Dynamic vertical video edits, promotional reels, and bite-sized project updates designed for rapid social discovery.",
+      "Converted static project updates and announcements into dynamic vertical reels and corporate clips built to hold attention on TikTok, Reels & Shorts.",
     challenge:
-      "Capture viewers within the first three seconds while preserving a refined corporate and brand-aligned look across mobile-first feeds.",
+      "Dense corporate updates and static real-estate photos rarely stop mobile scrollers or generate shares.",
     approach:
-      "Structured crisp visual hooks, rhythmic pacing, clean motion framing, and purposeful calls to action—tailoring cuts for Reels, TikTok, and YouTube Shorts.",
+      "Re-cut raw footage and milestones with sharp 3-second visual hooks, crisp pacing, clean framing, and branded covers tailored per vertical platform.",
     outcome:
-      "Turned static project milestones and brand announcements into engaging, shareable video stories that elevate feed retention.",
+      "Elevated routine updates into polished, shareable video stories that keep feeds active and visually competitive.",
+    impactPoints: [
+      "Transformed static project updates into engaging vertical promo reels",
+      "Tailored pacing, framing & cover thumbnails for IG, TikTok & YouTube",
+      "Cut production turnaround time using repeatable ScreenFlow edit workflows",
+    ],
     platforms: ["TikTok", "Instagram", "YouTube"],
     deliverables: [
       "Promotional Reels",
       "Project Walkthrough Clips",
       "Corporate Update Videos",
-      "Thumbnail & Cover Frames",
+      "Branded Cover Frames",
     ],
     tools: ["ScreenFlow", "Adobe Photoshop", "Canva"],
     image: "/images/campaign-video.jpg",
@@ -394,21 +455,22 @@ export const EXPERIENCE: ExperienceItem[] = [
     mode: "Onsite",
     period: "Oct 2025 — Present",
     current: true,
+    keyResult:
+      "Unified 6 social channels, real-estate campaigns & the 10-year anniversary rollout under one design system.",
     summary:
-      "Leading social media management, visual campaigns, and short-form video production for engineering and real-estate initiatives across six platforms.",
+      "Eliminated fragmented corporate marketing by owning strategy, graphics, short-form video, and campaign rollouts end-to-end.",
     highlights: [
-      "Manage social media content and branding across Instagram, Facebook, TikTok, LinkedIn, YouTube, and Telegram.",
-      "Design marketing graphics, promotional materials, project campaigns, and branded content for real-estate projects.",
-      "Develop content strategies, social media calendars, captions, and visual campaigns to strengthen brand visibility and engagement.",
-      "Create and edit short-form videos, project updates, promotional reels, and corporate content.",
-      "Support company-wide branding initiatives, including the 10-year anniversary campaign and marketing materials.",
+      "Consolidated branding and publishing calendars across Instagram, Facebook, TikTok, LinkedIn, YouTube & Telegram.",
+      "Delivered real-estate promotional graphics, project updates, and launch campaigns aligned with sales milestones.",
+      "Replaced static announcements with edited short-form reels and corporate storytelling videos.",
+      "Co-led visual collateral for the company's 10-year anniversary brand campaign.",
     ],
     tags: [
-      "Social Media Management",
-      "Content Creation",
-      "Print Design",
-      "Adobe Photoshop",
-      "Adobe Illustrator",
+      "6-Channel Strategy",
+      "Real Estate Campaigns",
+      "Reels Editing",
+      "Photoshop",
+      "Illustrator",
     ],
   },
   {
@@ -420,19 +482,21 @@ export const EXPERIENCE: ExperienceItem[] = [
     employmentType: "Content & SEO",
     mode: "Remote",
     period: "Real Estate Content",
+    keyResult:
+      "Turned complex housing trends & specs into clear listings, SEO articles & buyer guides shipped on deadline.",
     summary:
-      "Authoring accurate, persuasive real-estate descriptions, market updates, and educational buyer/seller guides tailored to diverse property audiences.",
+      "Closed the gap between technical property specs and buyer confidence through clear, reader-first copywriting.",
     highlights: [
-      "Authored compelling, accurate property descriptions, market updates, and real estate guides tailored to prospective buyers, renters, and investors.",
-      "Translated complex housing market trends and property features into clear, engaging, and reader-friendly content.",
-      "Managed editorial deadlines independently, collaborating remotely with brokers, editors, and marketing teams to refine messaging and brand voice.",
+      "Authored accurate property listings, brochures, and market guides tailored to buyers, renters & investors.",
+      "Simplified complex market shifts into scannable, SEO-ready blog articles.",
+      "Managed editorial deadlines independently across brokers, editors & remote marketing teams.",
     ],
     tags: [
       "Property Listings",
       "SEO Blog Articles",
       "Neighborhood Guides",
       "Copyediting",
-      "Brand Voice",
+      "Async Delivery",
     ],
   },
   {
@@ -444,16 +508,18 @@ export const EXPERIENCE: ExperienceItem[] = [
     employmentType: "Operations",
     mode: "Stakeholder Management",
     period: "Property Operations",
+    keyResult:
+      "Streamlined owner–tenant–vendor coordination while keeping leases & compliance files audit-ready.",
     summary:
-      "Overseeing daily property operations, confidential documentation, and seamless coordination among owners, tenants, and external vendors.",
+      "Prevented operational bottlenecks and renewal delays through structured tracking and proactive stakeholder communication.",
     highlights: [
-      "Oversaw day-to-day property operations, coordinating seamlessly between property owners, tenants, and external service vendors.",
-      "Maintained accurate records for leases, renewals, inspections, and compliance documentation with strict confidentiality and attention to detail.",
-      "Resolved tenant inquiries and operational issues promptly, ensuring high client satisfaction and smooth property upkeep.",
+      "Coordinated day-to-day workflows smoothly across property owners, tenants & external service vendors.",
+      "Maintained accurate, confidential records for leases, renewals, inspections & compliance docs.",
+      "Resolved tenant inquiries and upkeep issues promptly to protect retention and property standards.",
     ],
     tags: [
       "Tenant Relations",
-      "Lease Coordination",
+      "Lease Tracking",
       "Vendor Scheduling",
       "Compliance",
       "Reporting",
@@ -469,20 +535,20 @@ export const EXPERIENCE: ExperienceItem[] = [
     mode: "Remote",
     period: "Jan 2024 — Present",
     current: true,
+    keyResult:
+      "Standardized remote event campaigns & optimized social posts using ongoing engagement tracking.",
     summary:
-      "Designing campaign visuals, event content, and audience-informed communication assets in close remote collaboration.",
+      "Kept community messaging consistent and high-reach while collaborating remotely across a distributed team.",
     highlights: [
-      "Designed and developed graphics, social media posts, and campaign visuals.",
-      "Created engaging content including images, videos, and posters to promote events.",
-      "Collaborated with the communication team to ensure consistent branding.",
-      "Monitored online engagement and optimized content for better reach.",
+      "Built cohesive graphics, social posts, posters & short videos for timely event promotion.",
+      "Aligned distributed team contributors around consistent brand presentation.",
+      "Monitored engagement metrics and iterated formats to improve reach.",
     ],
     tags: [
-      "Content Design",
-      "Social Media Content Creation",
-      "Print Design",
-      "Adobe Photoshop",
-      "Adobe Illustrator",
+      "Remote Collaboration",
+      "Event Visuals",
+      "Brand Consistency",
+      "Analytics",
     ],
   },
   {
@@ -494,19 +560,20 @@ export const EXPERIENCE: ExperienceItem[] = [
     employmentType: "Healthcare",
     mode: "Patient-Centered Care",
     period: "Clinical Experience",
+    keyResult:
+      "Delivered error-conscious clinical documentation & calm patient education under high-pressure shifts.",
     summary:
-      "Delivering evidence-based patient care, confidential clinical documentation, and empathetic health education across multidisciplinary teams.",
+      "Built the triage discipline, confidentiality rigor, and empathetic communication that remote healthcare teams depend on.",
     highlights: [
-      "Delivered attentive, evidence-based patient care while maintaining precise, confidential clinical documentation under high-pressure conditions.",
-      "Educated patients and families on care plans and health topics—building the clear, empathetic communication essential for telehealth, remote patient support, and health content roles.",
-      "Collaborated across multidisciplinary teams to prioritize urgent needs, manage schedules, and uphold strict safety and quality standards.",
+      "Maintained precise, confidential clinical documentation while executing evidence-based care.",
+      "Educated patients and families clearly—directly transferable to telehealth support & health content.",
+      "Coordinated urgent priorities across multidisciplinary teams without compromising safety standards.",
     ],
     tags: [
-      "Patient Care",
-      "Clinical Documentation",
+      "Clinical Docs",
+      "Care Coordination",
       "Health Education",
-      "Crisis Management",
-      "Telehealth Ready",
+      "Crisis Prioritization",
     ],
   },
   {
@@ -518,20 +585,21 @@ export const EXPERIENCE: ExperienceItem[] = [
     employmentType: "Full Time",
     mode: "Onsite",
     period: "Feb 2021 — Feb 2025",
+    keyResult:
+      "4 consecutive years delivering press-ready banners, posters, flyers & brochures under tight deadlines.",
     summary:
-      "Built four years of hands-on production design experience crafting banners, posters, flyers, brochures, and custom brand visuals.",
+      "Translated varied client briefs directly into print-accurate visual deliverables with zero quality compromise.",
     highlights: [
-      "Designed banners, posters, flyers, brochures, and other marketing materials.",
-      "Delivered creative visuals tailored to client branding and campaign needs.",
-      "Worked closely with publishers and clients to translate ideas into effective designs.",
-      "Completed projects under tight deadlines while ensuring quality standards.",
+      "Designed banners, posters, flyers, brochures & campaign visuals tailored to client brand needs.",
+      "Partnered closely with publishers and clients to minimize revisions and hit press schedules.",
+      "Maintained consistent production standards across simultaneous fast-turnaround jobs.",
     ],
     tags: [
-      "Content Design",
-      "Print Design",
+      "Print Production",
       "Web Graphics",
-      "Adobe Photoshop",
-      "Adobe Illustrator",
+      "Client Delivery",
+      "Photoshop",
+      "Illustrator",
     ],
   },
 ];

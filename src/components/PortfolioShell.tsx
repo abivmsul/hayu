@@ -22,10 +22,10 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
       <div className="min-h-screen">
         <Navbar profile={data.profile} />
         <main>
-          <Hero profile={data.profile} projects={data.projects} />
+          <Hero profile={data.profile} projects={data.projects} video={data.media.find(m=>m.fileType==="VIDEO")} />
           <PlatformMarquee items={data.profile.marqueeItems} />
           <WorkSection projects={data.projects} />
-          <MediaGallerySection media={data.media} />
+          <MediaGallerySection media={data.media} projects={data.projects} />
           <ExperienceSection experience={data.experience} />
           <CapabilitiesAndSkills
             profile={data.profile}

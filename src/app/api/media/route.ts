@@ -11,7 +11,7 @@ const mediaCreateSchema = z.object({
   fileType: z.enum(["IMAGE", "VIDEO", "DOCUMENT"]),
   category: z.string().min(1).max(60),
   bucketKey: z.string().nullable().optional(),
-  url: z.string().min(1),
+  url: z.string().min(1).refine(value => /^(https?:\/\/|\/[^/\\])/i.test(value)),
   mimeType: z.string().min(1).max(120),
   sizeBytes: z.number().int().min(0).optional().default(0),
   featured: z.boolean().optional().default(false),

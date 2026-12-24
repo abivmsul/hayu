@@ -1,4 +1,5 @@
 "use client";
+import {Picker} from "./Picker";
 
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { FileText, Loader2, Save, UploadCloud, X } from "lucide-react";
@@ -198,7 +199,7 @@ export function MediaEditModal({
           <img
             src={asset.url}
             alt={title}
-            className="max-h-56 w-full object-cover"
+            className="max-h-56 w-full object-contain"
           />
         ) : asset.fileType === "VIDEO" ? (
           <video
@@ -254,7 +255,7 @@ export function MediaEditModal({
             <label className={labelClass} htmlFor="edit-media-cat">
               Category
             </label>
-            <select
+            <Picker
               id="edit-media-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -263,7 +264,7 @@ export function MediaEditModal({
               {MEDIA_CATEGORIES.map((c) => (
                 <option key={c}>{c}</option>
               ))}
-            </select>
+            </Picker>
           </div>
           <div className="sm:col-span-1">
             <label className={labelClass} htmlFor="edit-media-order">
@@ -281,7 +282,7 @@ export function MediaEditModal({
             <label className={labelClass} htmlFor="edit-media-project">
               Attach to Project
             </label>
-            <select
+            <Picker
               id="edit-media-project"
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
@@ -293,7 +294,7 @@ export function MediaEditModal({
                   {p.title}
                 </option>
               ))}
-            </select>
+            </Picker>
           </div>
         </div>
 
@@ -375,6 +376,12 @@ export function ProjectEditModal({
   const [challenge, setChallenge] = useState(project.challenge);
   const [approach, setApproach] = useState(project.approach);
   const [outcome, setOutcome] = useState(project.outcome);
+  const [metric, setMetric] = useState(project.metric || "");
+  const [metricLabel, setMetricLabel] = useState(project.metricLabel || "");
+  const [projRole, setProjRole] = useState(project.role || "");
+  const [impactPoints, setImpactPoints] = useState(
+    (project.impactPoints || []).join("\n")
+  );
   const [image, setImage] = useState(project.image);
   const [imageAlt, setImageAlt] = useState(project.imageAlt);
   const [accent, setAccent] = useState(project.accent || "#E84D2E");
@@ -466,6 +473,13 @@ export function ProjectEditModal({
           challenge: challenge.trim(),
           approach: approach.trim(),
           outcome: outcome.trim(),
+          metric: metric.trim(),
+          metricLabel: metricLabel.trim(),
+          role: projRole.trim(),
+          impactPoints: impactPoints
+            .split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean),
           image: image.trim() || project.image,
           imageAlt: imageAlt.trim() || title.trim(),
           accent: accent.trim() || "#E84D2E",
@@ -559,7 +573,7 @@ export function ProjectEditModal({
             <label className={labelClass} htmlFor="edit-proj-cat">
               Category
             </label>
-            <select
+            <Picker
               id="edit-proj-cat"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -568,7 +582,7 @@ export function ProjectEditModal({
               {PROJECT_CATEGORIES.map((c) => (
                 <option key={c}>{c}</option>
               ))}
-            </select>
+            </Picker>
           </div>
           <div>
             <label className={labelClass} htmlFor="edit-proj-order">
@@ -598,10 +612,49 @@ export function ProjectEditModal({
           />
         </div>
 
+        <div className="grid gap-3 rounded-2xl border border-[var(--border)] bg-[var(--accent-soft)]/35 p-3.5 sm:grid-cols-3">
+          <div>
+            <label className={labelClass} htmlFor="edit-proj-metric">
+              Headline Metric
+            </label>
+            <input
+              id="edit-proj-metric"
+              value={metric}
+              onChange={(e) => setMetric(e.target.value)}
+              placeholder="e.g. 6 Channels"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="edit-proj-metric-label">
+              Metric Subtitle
+            </label>
+            <input
+              id="edit-proj-metric-label"
+              value={metricLabel}
+              onChange={(e) => setMetricLabel(e.target.value)}
+              placeholder="e.g. Unified under 1 identity"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="edit-proj-role">
+              Your Role
+            </label>
+            <input
+              id="edit-proj-role"
+              value={projRole}
+              onChange={(e) => setProjRole(e.target.value)}
+              placeholder="e.g. Social Media Manager"
+              className={inputClass}
+            />
+          </div>
+        </div>
+
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
             <label className={labelClass} htmlFor="edit-proj-challenge">
-              The Brief
+              The Problem
             </label>
             <textarea
               id="edit-proj-challenge"
@@ -613,7 +666,7 @@ export function ProjectEditModal({
           </div>
           <div>
             <label className={labelClass} htmlFor="edit-proj-approach">
-              Creative Approach
+              How It Was Solved
             </label>
             <textarea
               id="edit-proj-approach"
@@ -625,7 +678,7 @@ export function ProjectEditModal({
           </div>
           <div>
             <label className={labelClass} htmlFor="edit-proj-outcome">
-              Outcome
+              Outcome &amp; Result
             </label>
             <textarea
               id="edit-proj-outcome"
@@ -635,6 +688,20 @@ export function ProjectEditModal({
               className={`${inputClass} resize-none text-xs`}
             />
           </div>
+        </div>
+
+        <div>
+          <label className={labelClass} htmlFor="edit-proj-impact">
+            Verified Impact Points (one per line)
+          </label>
+          <textarea
+            id="edit-proj-impact"
+            rows={3}
+            value={impactPoints}
+            onChange={(e) => setImpactPoints(e.target.value)}
+            placeholder="One concrete improvement per line..."
+            className={`${inputClass} resize-none text-xs`}
+          />
         </div>
 
         {/* Cover Image Uploader + Picker + Preview */}
@@ -669,7 +736,7 @@ export function ProjectEditModal({
               <img
                 src={image || "/images/campaign-realestate.jpg"}
                 alt={imageAlt || title}
-                className="aspect-[16/10] w-full rounded-[10px] object-cover"
+                className="aspect-[16/10] w-full rounded-[10px] object-contain"
               />
               <div
                 className={`absolute inset-0 flex flex-col items-center justify-center rounded-[10px] bg-[#141311]/55 text-white transition-opacity ${
@@ -707,7 +774,7 @@ export function ProjectEditModal({
               <label className={labelClass} htmlFor="edit-proj-pick-img">
                 Pick Uploaded Image
               </label>
-              <select
+              <Picker
                 id="edit-proj-pick-img"
                 value={
                   imageAssets.some((m) => m.url === image) ? image : ""
@@ -723,7 +790,7 @@ export function ProjectEditModal({
                     {m.title}
                   </option>
                 ))}
-              </select>
+              </Picker>
             </div>
             <div className="grid gap-2 sm:grid-cols-3">
               <div className="sm:col-span-2">
@@ -870,6 +937,7 @@ export function ExperienceEditModal({
   const [mode, setMode] = useState(item.mode);
   const [period, setPeriod] = useState(item.period);
   const [current, setCurrent] = useState(item.current);
+  const [keyResult, setKeyResult] = useState(item.keyResult || "");
   const [summary, setSummary] = useState(item.summary);
   const [highlights, setHighlights] = useState(item.highlights.join("\n"));
   const [tags, setTags] = useState(item.tags.join(", "));
@@ -893,6 +961,7 @@ export function ExperienceEditModal({
           mode: mode.trim() || "Remote",
           period: period.trim() || "2026",
           current,
+          keyResult: keyResult.trim(),
           summary: summary.trim(),
           highlights: highlights
             .split("\n")
@@ -929,7 +998,7 @@ export function ExperienceEditModal({
             <label className={labelClass} htmlFor="edit-exp-domain">
               Domain
             </label>
-            <select
+            <Picker
               id="edit-exp-domain"
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
@@ -938,7 +1007,7 @@ export function ExperienceEditModal({
               {EXPERIENCE_DOMAINS.map((d) => (
                 <option key={d}>{d}</option>
               ))}
-            </select>
+            </Picker>
           </div>
           <div>
             <label className={labelClass} htmlFor="edit-exp-order">
@@ -1018,8 +1087,21 @@ export function ExperienceEditModal({
         </div>
 
         <div>
+          <label className={labelClass} htmlFor="edit-exp-key-result">
+            Key Result (shown up front to hiring managers)
+          </label>
+          <input
+            id="edit-exp-key-result"
+            value={keyResult}
+            onChange={(e) => setKeyResult(e.target.value)}
+            placeholder="e.g. Unified 6 channels & delivered 10-year anniversary rollout."
+            className={inputClass}
+          />
+        </div>
+
+        <div>
           <label className={labelClass} htmlFor="edit-exp-summary">
-            Summary *
+            Problem Solved / Scope Summary *
           </label>
           <textarea
             id="edit-exp-summary"

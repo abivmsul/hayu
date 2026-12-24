@@ -1,6 +1,7 @@
 "use client";
+import { Player } from "./Player";
 
-import { useEffect, useMemo, useState } from "react";
+import { useRef, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -25,15 +26,17 @@ const MEDIA_FILTERS = [
 
 interface MediaGallerySectionProps {
   media: PortfolioMediaAsset[];
+  projects: import("@/lib/portfolio-db").PortfolioProject[];
 }
 
-function formatBytes(bytes: number): string {
-  if (!bytes || bytes <= 0) return "";
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
 
-export function MediaGallerySection({ media }: MediaGallerySectionProps) {
+export function MediaGallerySection({ media: assets, projects }: MediaGallerySectionProps) {
+  const media=useMemo<PortfolioMediaAsset[]>(()=>assets.length?assets:projects.map(p=>({
+    id:p.id,title:p.title,caption:p.summary,category:p.category,fileType:"IMAGE",url:p.image,
+    bucketKey:null,sizeBytes:0,mimeType:"image/jpeg",featured:false,sortOrder:0,projectId:p.id,createdAt:""
+  })),[assets,projects]);
+  const strip=useRef<HTMLDivElement>(null);
+  const [scroll,setScroll]=useState({left:0,max:0});
   const [filter, setFilter] = useState<string>("All");
   const [activeAsset, setActiveAsset] = useState<PortfolioMediaAsset | null>(
     null
@@ -41,7 +44,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
 
   const visibleCategories = useMemo(() => {
     const present = new Set(media.map((m) => m.category));
-    return MEDIA_FILTERS.filter((c) => c === "All" || present.has(c));
+    return [...new Set([...MEDIA_FILTERS,...present])].filter((c) => c === "All" || present.has(c));
   }, [media]);
 
   const filtered = useMemo(() => {
@@ -63,6 +66,18 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
     };
   }, [activeAsset]);
 
+  useEffect(()=>{
+    const el=strip.current;
+    if(!el)return;
+    const sync=()=>setScroll({left:Math.round(el.scrollLeft),max:el.scrollWidth-el.clientWidth});
+    const observer=new ResizeObserver(sync);
+    observer.observe(el);
+    Array.from(el.children).forEach(item=>observer.observe(item));
+    el.addEventListener("scroll",sync);
+    sync();
+    return ()=>{observer.disconnect();el.removeEventListener("scroll",sync)};
+  },[filtered]);
+
   if (media.length === 0) return null;
 
   return (
@@ -74,21 +89,18 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-              (02) Visual Archive &amp; Reels
+              (02) Gallery
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">
-              Graphics, edited{" "}
-              <span className="font-serif font-normal italic text-[var(--accent)]">
-                videos
-              </span>{" "}
-              &amp; deliverables.
-            </h2>
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--ink)] sm:text-5xl">Visual <em>archive</em></h2>
           </div>
 
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-            A live gallery powered by Neon Postgres &amp; Object Storage—browse
-            uploaded designs, reels, posters, and brand documents.
-          </p>
+          <div className="filmControls" hidden={!scroll.max}>{[-1,1].map(d=><button key={d} disabled={d<0?scroll.left<=1:scroll.left>=scroll.max-1} aria-label={d<0?"Scroll gallery left":"Scroll gallery right"} onClick={()=>{
+            const el=strip.current;
+            if(!el)return;
+            const points=Array.from(el.children).map(child=>child.getBoundingClientRect().left-el.getBoundingClientRect().left);
+            const delta=d>0?points.find(x=>x>2):points.reverse().find(x=>x< -2);
+            el.scrollBy({left:delta??d*el.clientWidth});
+          }}>{d<0?"←":"→"}</button>)}</div>
         </div>
 
         {/* Category filter tabs */}
@@ -99,7 +111,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setFilter(cat)}
+                onClick={() => {setFilter(cat);strip.current?.scrollTo({left:0,behavior:"instant"})}}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                   isActive
                     ? "text-[#fbf9f5]"
@@ -110,7 +122,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                   <motion.span
                     layoutId="activeMediaFilter"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[var(--ink)]"
+                    className="absolute inset-0 rounded-full bg-[#211e2b]"
                   />
                 )}
                 <span className="relative z-10">{cat}</span>
@@ -120,7 +132,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
         </div>
 
         {/* Dynamic gallery grid */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={strip} className="film" aria-label="Portfolio gallery" role="region">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, idx) => (
               <motion.button
@@ -137,28 +149,22 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                   delay: Math.min(idx * 0.04, 0.2),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex flex-col overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--surface)] p-2.5 text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[var(--ink)]/25 hover:shadow-[0_18px_40px_-22px_rgba(20,19,17,0.24)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="group text-left"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.15rem] bg-[var(--surface-soft)]">
+                <div className="filmArt">
                   {item.fileType === "IMAGE" ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={item.url}
                       alt={item.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-contain"
                     />
                   ) : item.fileType === "VIDEO" ? (
                     <>
-                      <video
-                        src={item.url}
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="h-full w-full object-cover"
-                      />
+                      <Player key={item.url} asset={item} preview />
                       <div className="absolute inset-0 flex items-center justify-center bg-[#141311]/30 transition-colors group-hover:bg-[#141311]/45">
-                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#fbf9f5] text-[var(--ink)] shadow-lg transition-transform group-hover:scale-110">
+                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface)] text-[var(--ink)] shadow-lg transition-transform group-hover:scale-110">
                           <Play className="ml-0.5 h-5 w-5 fill-current" />
                         </span>
                       </div>
@@ -174,8 +180,9 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                     </div>
                   )}
 
-                  <div className="absolute left-3 right-3 top-3 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#fbf9f5]/92 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--ink)] backdrop-blur-sm">
+                </div>
+                  <div className="mt-3 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface)]/92 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--ink)] backdrop-blur-sm">
                       {item.fileType === "VIDEO" ? (
                         <Film className="h-3 w-3 text-[var(--accent)]" />
                       ) : item.fileType === "IMAGE" ? (
@@ -185,32 +192,25 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                       )}
                       {item.category}
                     </span>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#fbf9f5]/92 text-[var(--ink)] opacity-0 transition-all group-hover:opacity-100">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--surface)]/92 text-[var(--ink)] opacity-0 transition-all group-hover:opacity-100">
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
-                </div>
 
-                <div className="px-2 pb-1.5 pt-3.5">
-                  <h3 className="line-clamp-1 text-base font-semibold tracking-tight text-[var(--ink)]">
-                    {item.title}
-                  </h3>
-                  {item.caption && (
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-                      {item.caption}
-                    </p>
-                  )}
-                  <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-                    <span>{item.projectTitle || item.fileType}</span>
-                    {item.sizeBytes > 0 && (
-                      <span>{formatBytes(item.sizeBytes)}</span>
-                    )}
-                  </div>
-                </div>
+                <div className="mt-3 flex gap-3 items-baseline"><small>{String(idx+1).padStart(2,"0")}</small><strong>{item.title}</strong></div>
               </motion.button>
             ))}
           </AnimatePresence>
         </div>
+        {scroll.max>0&&<input aria-label="Scroll gallery" className="scrubber"
+          onKeyDown={event=>{
+            if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
+              event.preventDefault();
+              const el=strip.current;
+              if(el)el.scrollBy({left:(event.key==="ArrowRight"?1:-1)*el.clientWidth});
+            }
+          }} type="range" min={0} max={scroll.max} value={scroll.left}
+          onChange={e=>strip.current?.scrollTo({left:Number(e.target.value),behavior:"instant"})}/>}
       </div>
 
       {/* Lightbox modal */}
@@ -236,7 +236,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                 type="button"
                 onClick={() => setActiveAsset(null)}
                 aria-label="Close preview"
-                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[var(--ink)] transition-colors hover:bg-[var(--accent)] hover:text-white"
+                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-colors hover:bg-[var(--accent)] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -250,16 +250,10 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                     className="max-h-[70vh] w-auto rounded-2xl object-contain"
                   />
                 ) : activeAsset.fileType === "VIDEO" ? (
-                  <video
-                    src={activeAsset.url}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="max-h-[70vh] w-full rounded-2xl bg-black"
-                  />
+                  <Player key={activeAsset.url} asset={activeAsset} autoPlay />
                 ) : (
                   <div className="flex flex-col items-center gap-4 py-14 text-center">
-                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-[#ff8f78]">
+                    <span className="inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-white/10 text-[#d0f777]">
                       <FileText className="h-8 w-8" />
                     </span>
                     <p className="max-w-sm text-sm text-white/75">
@@ -269,7 +263,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
                       href={activeAsset.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[#f25f41]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[#5929d4]"
                     >
                       <Download className="h-4 w-4" />
                       <span>Open / Download File</span>
@@ -280,7 +274,7 @@ export function MediaGallerySection({ media }: MediaGallerySectionProps) {
 
               <div className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#ff8f78]">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#d0f777]">
                     {activeAsset.category} · {activeAsset.fileType}
                     {activeAsset.projectTitle
                       ? ` · ${activeAsset.projectTitle}`

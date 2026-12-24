@@ -15,6 +15,15 @@ model Profile {
   role            String
   tagline         String
   location        String
+  secondAddress   String @default("")
+  instagramUrl    String @default("")
+  facebookUrl     String @default("")
+  tiktokUrl       String @default("")
+  youtubeUrl      String @default("")
+  xUrl            String @default("")
+  behanceUrl      String @default("")
+  websiteUrl      String @default("")
+  contactEmail    String @default("")
   phone           String
   phoneDisplay    String
   whatsappUrl     String
@@ -45,6 +54,10 @@ model Project {
   challenge    String
   approach     String
   outcome      String
+  metric       String       @default("")
+  metricLabel  String       @default("")
+  role         String       @default("")
+  impactPoints String[]     @default([])
   platforms    String[]
   deliverables String[]
   tools        String[]
@@ -93,6 +106,7 @@ model Experience {
   mode           String
   period         String
   current        Boolean  @default(false)
+  keyResult      String   @default("")
   summary        String
   highlights     String[]
   tags           String[]

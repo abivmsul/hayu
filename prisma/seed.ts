@@ -15,12 +15,23 @@ import {
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding Hayat Mossa portfolio into Neon Postgres...");
+  console.log("Syncing outcome-focused portfolio data into Neon Postgres...");
 
-  // 1. Profile singleton
+  // 1. Profile singleton — align headline, stats, and crisp manager-focused positioning
   await prisma.profile.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      role: PROFILE.role,
+      tagline: PROFILE.tagline,
+      availability: PROFILE.availability,
+      heroLead: PROFILE.heroLead,
+      about: PROFILE.about,
+      targetRoles: PROFILE.targetRoles,
+      fieldOfWork: PROFILE.fieldOfWork,
+      remoteReadiness: PROFILE.remoteReadiness,
+      stats: PROFILE.stats,
+      marqueeItems: PROFILE.marqueeItems,
+    },
     create: {
       id: "default",
       name: PROFILE.name,
@@ -44,13 +55,23 @@ async function main() {
     },
   });
 
-  // 2. Projects
+  // 2. Projects — sync problem→solution→impact fields while keeping any custom cover image URL
   const projectMap = new Map<string, string>();
   for (let i = 0; i < PROJECTS.length; i++) {
     const p = PROJECTS[i];
     const row = await prisma.project.upsert({
       where: { slug: p.id },
-      update: {},
+      update: {
+        summary: p.summary,
+        challenge: p.challenge,
+        approach: p.approach,
+        outcome: p.outcome,
+        metric: p.metric,
+        metricLabel: p.metricLabel,
+        role: p.role,
+        impactPoints: p.impactPoints,
+        deliverables: p.deliverables,
+      },
       create: {
         slug: p.id,
         index: p.index,
@@ -64,6 +85,10 @@ async function main() {
         challenge: p.challenge,
         approach: p.approach,
         outcome: p.outcome,
+        metric: p.metric,
+        metricLabel: p.metricLabel,
+        role: p.role,
+        impactPoints: p.impactPoints,
         platforms: p.platforms,
         deliverables: p.deliverables,
         tools: p.tools,
@@ -76,13 +101,13 @@ async function main() {
     projectMap.set(p.id, row.id);
   }
 
-  // 3. Seed curated Media Assets only if table is empty (so user deletions stick)
+  // 3. Seed curated Media Assets only if table is empty (preserve user uploads/deletions)
   const existingMediaCount = await prisma.mediaAsset.count();
   if (existingMediaCount === 0) {
     const starterMedia = [
       {
         title: "Anniversary Stationery & Identity System",
-        caption: "Embossed milestone branding suite for Emarosh Engineering.",
+        caption: "Unified milestone identity kit for Emarosh Engineering.",
         fileType: "IMAGE",
         category: "Branding",
         url: "/images/campaign-anniversary.jpg",
@@ -92,7 +117,7 @@ async function main() {
       },
       {
         title: "Architectural Residence Launch Visual",
-        caption: "Golden-hour real estate campaign visual for social and listings.",
+        caption: "Golden-hour real estate visual pairing web listings with social.",
         fileType: "IMAGE",
         category: "Real Estate",
         url: "/images/campaign-realestate.jpg",
@@ -102,7 +127,7 @@ async function main() {
       },
       {
         title: "Print Collateral & Brochure Suite",
-        caption: "Textured flyers, brochures, posters, and brand swatch cards.",
+        caption: "Press-ready flyers, brochures, posters & brand swatch cards.",
         fileType: "IMAGE",
         category: "Print",
         url: "/images/campaign-print.jpg",
@@ -112,7 +137,7 @@ async function main() {
       },
       {
         title: "Short-Form Video & Reels Production Setup",
-        caption: "Vertical framing setup for Reels, TikTok, and corporate clips.",
+        caption: "Vertical hook-first setup for Reels, TikTok & corporate clips.",
         fileType: "IMAGE",
         category: "Video",
         url: "/images/campaign-video.jpg",
@@ -122,7 +147,7 @@ async function main() {
       },
       {
         title: "Community Event Visual Direction",
-        caption: "Calm cultural campaign mood for event posters and digital outreach.",
+        caption: "Cohesive remote templates for event posters and digital outreach.",
         fileType: "IMAGE",
         category: "Graphics",
         url: "/images/campaign-community.jpg",
@@ -132,7 +157,7 @@ async function main() {
       },
       {
         title: "Editorial & Operations Planning System",
-        caption: "Structured workflow cards for multi-platform publishing and ops.",
+        caption: "Repeatable tracking cards for publishing queues and property ops.",
         fileType: "IMAGE",
         category: "Real Estate",
         url: "/images/campaign-editorial.jpg",
@@ -142,7 +167,7 @@ async function main() {
       },
       {
         title: "Remote Clinical Care Workspace",
-        caption: "Calm, trustworthy visual mood for telehealth & care coordination.",
+        caption: "Structured workflow mood for telehealth & care coordination.",
         fileType: "IMAGE",
         category: "Care & Comms",
         url: "/images/campaign-care.jpg",
@@ -170,12 +195,17 @@ async function main() {
     }
   }
 
-  // 4. Experience
+  // 4. Experience — sync keyResult and action-oriented highlights
   for (let i = 0; i < EXPERIENCE.length; i++) {
     const e = EXPERIENCE[i];
     await prisma.experience.upsert({
       where: { slug: e.id },
-      update: {},
+      update: {
+        keyResult: e.keyResult,
+        summary: e.summary,
+        highlights: e.highlights,
+        tags: e.tags,
+      },
       create: {
         slug: e.id,
         index: e.index,
@@ -186,6 +216,7 @@ async function main() {
         mode: e.mode,
         period: e.period,
         current: Boolean(e.current),
+        keyResult: e.keyResult,
         summary: e.summary,
         highlights: e.highlights,
         tags: e.tags,
@@ -194,12 +225,16 @@ async function main() {
     });
   }
 
-  // 5. Services
+  // 5. Services — sync problem→solution cards
   for (let i = 0; i < SERVICES.length; i++) {
     const s = SERVICES[i];
     await prisma.service.upsert({
       where: { index: s.index },
-      update: {},
+      update: {
+        title: s.title,
+        description: s.description,
+        points: s.points,
+      },
       create: {
         index: s.index,
         title: s.title,
@@ -239,7 +274,7 @@ async function main() {
     });
   }
 
-  console.log("Seed complete.");
+  console.log("Outcome-focused sync complete.");
 }
 
 main()

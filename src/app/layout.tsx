@@ -1,31 +1,9 @@
 import type { Metadata } from "next";
-import {
-  Plus_Jakarta_Sans,
-  Instrument_Serif,
-  JetBrains_Mono,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
+const plusJakarta=localFont({src:"./jakarta.woff2",weight:"200 800",variable:"--font-sans"});
+const instrumentSerif=localFont({src:[{path:"./italic.woff2",style:"italic"},{path:"./serif.woff2",style:"normal"}],variable:"--font-serif"});
+const jetbrainsMono=localFont({src:"./mono.woff2",variable:"--font-mono"});
 
 export const metadata: Metadata = {
   title:
@@ -48,9 +26,10 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en" suppressHydrationWarning
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
+      <head><script dangerouslySetInnerHTML={{__html:"try{document.documentElement.dataset.theme=localStorage.theme||'light'}catch{}"}} /></head>
       <body className="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased selection:bg-[var(--accent)] selection:text-white overflow-x-clip">
         {children}
       </body>

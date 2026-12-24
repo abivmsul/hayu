@@ -14,6 +14,15 @@ export interface PortfolioProfile {
   role: string;
   tagline: string;
   location: string;
+  secondAddress?: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
+  tiktokUrl?: string;
+  youtubeUrl?: string;
+  xUrl?: string;
+  behanceUrl?: string;
+  websiteUrl?: string;
+  contactEmail?: string;
   phone: string;
   phoneDisplay: string;
   whatsappUrl: string;
@@ -60,6 +69,10 @@ export interface PortfolioProject {
   challenge: string;
   approach: string;
   outcome: string;
+  metric: string;
+  metricLabel: string;
+  role: string;
+  impactPoints: string[];
   platforms: string[];
   deliverables: string[];
   tools: string[];
@@ -81,6 +94,7 @@ export interface PortfolioExperience {
   mode: string;
   period: string;
   current: boolean;
+  keyResult: string;
   summary: string;
   highlights: string[];
   tags: string[];
@@ -164,6 +178,15 @@ export async function getPortfolioData(options?: {
           role: profileRow.role,
           tagline: profileRow.tagline,
           location: profileRow.location,
+          secondAddress: profileRow.secondAddress,
+          instagramUrl: profileRow.instagramUrl,
+          facebookUrl: profileRow.facebookUrl,
+          tiktokUrl: profileRow.tiktokUrl,
+          youtubeUrl: profileRow.youtubeUrl,
+          xUrl: profileRow.xUrl,
+          behanceUrl: profileRow.behanceUrl,
+          websiteUrl: profileRow.websiteUrl,
+          contactEmail: profileRow.contactEmail,
           phone: profileRow.phone,
           phoneDisplay: profileRow.phoneDisplay,
           whatsappUrl: profileRow.whatsappUrl,
@@ -197,6 +220,10 @@ export async function getPortfolioData(options?: {
       challenge: p.challenge,
       approach: p.approach,
       outcome: p.outcome,
+      metric: p.metric,
+      metricLabel: p.metricLabel,
+      role: p.role,
+      impactPoints: p.impactPoints,
       platforms: p.platforms,
       deliverables: p.deliverables,
       tools: p.tools,
@@ -253,6 +280,7 @@ export async function getPortfolioData(options?: {
         mode: e.mode,
         period: e.period,
         current: e.current,
+        keyResult: e.keyResult,
         summary: e.summary,
         highlights: e.highlights,
         tags: e.tags,

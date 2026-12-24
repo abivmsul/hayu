@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { isAuthenticated } from "@/lib/auth";
 
+const publicLink = z.union([z.literal(""), z.string().max(2048).url().regex(/^https:\/\//i)]).optional();
+
 const profilePatchSchema = z.object({
   name: z.string().min(1).max(120).optional(),
   role: z.string().min(1).max(160).optional(),
@@ -10,8 +12,17 @@ const profilePatchSchema = z.object({
   location: z.string().min(1).max(120).optional(),
   phone: z.string().min(4).max(40).optional(),
   phoneDisplay: z.string().min(4).max(40).optional(),
-  whatsappUrl: z.string().url().optional(),
-  linkedinUrl: z.string().url().optional(),
+  secondAddress: z.string().trim().max(160).optional(),
+  contactEmail: z.union([z.literal(""),z.string().email().max(254)]).optional(),
+  whatsappUrl: publicLink,
+  linkedinUrl: publicLink,
+  instagramUrl: publicLink,
+  facebookUrl: publicLink,
+  tiktokUrl: publicLink,
+  youtubeUrl: publicLink,
+  xUrl: publicLink,
+  behanceUrl: publicLink,
+  websiteUrl: publicLink,
   linkedinLabel: z.string().min(1).max(120).optional(),
   availability: z.string().min(1).max(120).optional(),
   heroLead: z.string().min(1).max(500).optional(),
